@@ -63,16 +63,20 @@
       es.forEach(function(e){
         if(!e.isIntersecting) return;
         finalVals=Array.prototype.map.call(dstats.querySelectorAll('b'), function(b){ return parseInt(b.textContent,10)||0; });
-        setTimeout(settle, 900);
-        dstats.querySelectorAll('b').forEach(function(b){
+        dstats.querySelectorAll('b').forEach(function(b,i){
           var target=parseInt(b.textContent,10)||0; if(target===0) return;
-          var t0=null;
-          function step(ts){ if(!t0)t0=ts; var p=Math.min((ts-t0)/1300,1);
-            b.textContent=Math.round(target*(1-Math.pow(1-p,3)));
-            if(p<1) requestAnimationFrame(step); }
-          requestAnimationFrame(step);
+          b.textContent='0';
+          setTimeout(function(){
+            var t0=null;
+            function step(ts){ if(!t0)t0=ts; var p=Math.min((ts-t0)/1000,1);
+              b.textContent=Math.round(target*(1-Math.pow(1-p,3)));
+              if(p<1){ requestAnimationFrame(step); }
+              else { b.textContent=target; b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); }
+            }
+            requestAnimationFrame(step);
+          }, i*140);
         });
-        io2.disconnect();
+        setTimeout(settle, 2000);
       });
     },{threshold:.5});
     io2.observe(dstats);
