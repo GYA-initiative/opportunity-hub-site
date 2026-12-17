@@ -36,7 +36,7 @@
     card: function(it){
       var dl = deadlineInfo(it), st = statusInfo(it);
       var em = {scholarship:'🎓', volunteer:'🤝', course:'📚', competition:'🏆'}[it.cat] || '📌';
-      var sp = {scholarship:['#5B0BE8','#3A0699'], volunteer:['#0EA5A0','#066B68'], course:['#2563EB','#143F9E'], competition:['#F59E0B','#9A5B00']}[it.cat] || ['#5B0BE8','#3A0699'];
+      var sp = {scholarship:['#3C60FC','#16257F'], volunteer:['#2E8BF0','#123C8C'], course:['#2563EB','#143F9E'], competition:['#7FA0FF','#27408F']}[it.cat] || ['#3C60FC','#16257F'];
       var blurb = (it.summary||'').slice(0,130) + ((it.summary||'').length>130?'…':'');
       var modeTxt = it.mode==='online'?'أونلاين':it.mode==='hybrid'?'حضوري وأونلاين':'حضوري';
       var dateTxt = it.deadline ? new Date(it.deadline+'T00:00:00').toLocaleDateString(window.OH_LOCALE||'ar-EG',{day:'numeric',month:'long',year:'numeric'}) : '';
