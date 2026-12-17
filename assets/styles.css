@@ -496,3 +496,18 @@ tbody tr:last-child td{border-bottom:0}
   .card.book h3{font-size:15.5px}
   .card.book .blurb{font-size:12.5px}
 }
+
+
+/* ================= team section ================= */
+.team-wrap{display:grid;gap:18px}
+.team-empty{border:2px dashed #DCD2F7;border-radius:var(--r-lg);background:
+  radial-gradient(120% 120% at 50% 0%,#FAF7FF 0%,#fff 60%);
+  padding:52px 26px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px;position:relative;overflow:hidden}
+.team-empty::after{content:"";position:absolute;inset:-40% -10% auto;height:220px;
+  background:radial-gradient(circle at 50% 0%,rgba(124,58,237,.14),transparent 62%);pointer-events:none}
+.team-ic{width:64px;height:64px;border-radius:20px;display:grid;place-items:center;color:var(--violet);
+  background:linear-gradient(140deg,#F3ECFF,#E7FAFD);box-shadow:0 10px 26px rgba(91,11,232,.14);position:relative;z-index:1}
+.team-ic svg{width:30px;height:30px}
+.team-empty h3{margin:0;font-size:19px;font-weight:800;color:var(--navy2);position:relative;z-index:1}
+.team-empty p{margin:0;max-width:46ch;font-size:14px;color:var(--muted);line-height:1.8;position:relative;z-index:1}
+@media(max-width:640px){.team-empty{padding:38px 18px}.team-empty h3{font-size:17px}.team-empty p{font-size:13px}}
