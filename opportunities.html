@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مكتبة الفرص | Opportunity Hub</title>
+<meta name="description" content="كل المنح الدراسية وفرص التطوع والكورسات والمسابقات في مكان واحد، مع فلترة بالنوع والدولة والحالة.">
+<meta name="theme-color" content="#12003A">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+<script>if(/[?&]still/.test(location.search))document.documentElement.className="still";</script>
+</head>
+<body>
+<svg style="display:none" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 3 2.5 15 0 18M12 3c-2.5 3-2.5 15 0 18"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+</svg>
+<header class="head" id="head">
+  <div class="wrap head-in">
+    <a class="brand" href="index.html">
+      <svg viewBox="0 0 120 120" aria-hidden="true">
+        <path d="M14 44a7 7 0 0 1 7-7h9a7 7 0 0 1 7 7v34h34V36a7 7 0 0 1 7-7h9a7 7 0 0 1 7 7v56a7 7 0 0 1-7 7H21a7 7 0 0 1-7-7V44Z" fill="#22D3EE"/>
+        <rect x="34" y="60" width="20" height="20" rx="5" fill="#fff"/><rect x="60" y="42" width="20" height="20" rx="5" fill="#fff"/>
+        <circle cx="94" cy="34" r="18" fill="#E8262B"/><circle cx="94" cy="34" r="12" fill="#fff"/>
+        <circle cx="94" cy="34" r="7" fill="#E8262B"/><circle cx="94" cy="34" r="3" fill="#fff"/>
+        <path d="M96 32 118 12l-6 12 6 4-14 6-8-2Z" fill="#3DE8F5"/>
+      </svg>
+      <span><b>Opportunity Hub</b><span>فرصتك تبدأ من هنا</span></span>
+    </a>
+    <nav class="nav">
+      <a href="index.html">الرئيسية</a>
+      <a href="index.html#about">عن المبادرة</a>
+      <a href="opportunities.html" class="on">مكتبة الفرص</a>
+      <a href="index.html#resources">مصادر التعلم</a>
+      <a href="index.html#faq">أسئلة شائعة</a>
+      <a href="index.html#contact">تواصل معنا</a>
+    </nav>
+    <div class="head-actions">
+      <a href="dashboard.html" class="btn btn-outline btn-sm">لوحة التحكم</a>
+      <button class="burger" id="burger" aria-label="القائمة"><svg><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+  <div class="mmenu" id="mmenu">
+    <a href="index.html">الرئيسية</a><a href="index.html#about">عن المبادرة</a><a href="opportunities.html">مكتبة الفرص</a>
+    <a href="index.html#resources">مصادر التعلم</a><a href="index.html#contact">تواصل معنا</a><a href="dashboard.html">لوحة التحكم</a>
+  </div>
+</header>
+
+<main>
+<div class="page-head">
+  <div class="wrap">
+    <h1>مكتبة الفرص</h1>
+    <p>كل الفرص في مكان واحد: منح دراسية، تطوع، كورسات، ومسابقات. اختار النوع أو الدولة أو الحالة، وشوف التفاصيل واللينك الرسمي.</p>
+    <div class="filters">
+      <div class="field"><label for="q">بحث</label><input id="q" type="search" placeholder="اسم الفرصة أو الجهة…"></div>
+      <div class="field"><label for="cat">النوع</label><select id="cat">
+        <option value="">كل الأنواع</option><option value="scholarship">منح دراسية</option><option value="volunteer">فرص تطوع</option>
+        <option value="course">كورسات وتدريب</option><option value="competition">مسابقات وهاكاثونات</option></select></div>
+      <div class="field"><label for="mode">مكان الفرصة</label><select id="mode">
+        <option value="">الكل</option><option value="online">أونلاين</option><option value="onsite">حضوري</option><option value="hybrid">حضوري وأونلاين</option></select></div>
+      <div class="field"><label for="country">الدولة</label><select id="country"><option value="">كل الدول</option></select></div>
+    </div>
+  </div>
+</div>
+<div class="wrap">
+  <div class="count" id="count"></div>
+  <div class="cards" id="grid"></div>
+  <div id="empty" class="empty" style="display:none"><b>مفيش نتائج مطابقة</b>جرّب تغيّر الفلاتر أو تدوّر بكلمة تانية.</div>
+  <div style="text-align:center;margin:34px 0 60px"><button class="btn btn-outline" id="more" style="display:none">اعرض المزيد</button></div>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <div class="brand"><svg viewBox="0 0 120 120"><path d="M14 44a7 7 0 0 1 7-7h9a7 7 0 0 1 7 7v34h34V36a7 7 0 0 1 7-7h9a7 7 0 0 1 7 7v56a7 7 0 0 1-7 7H21a7 7 0 0 1-7-7V44Z" fill="#22D3EE"/><rect x="34" y="60" width="20" height="20" rx="5" fill="#fff"/><rect x="60" y="42" width="20" height="20" rx="5" fill="#fff"/><circle cx="94" cy="34" r="18" fill="#E8262B"/><circle cx="94" cy="34" r="12" fill="#fff"/><circle cx="94" cy="34" r="7" fill="#E8262B"/><circle cx="94" cy="34" r="3" fill="#fff"/><path d="M96 32 118 12l-6 12 6 4-14 6-8-2Z" fill="#3DE8F5"/></svg><span><b>Opportunity Hub</b><span>Your Gateway to Endless Opportunities</span></span></div>
+        <p>مبادرة شبابية بتسهّل وصول الشباب للفرص التعليمية والمهنية والتطوعية.</p>
+      </div>
+      <div><h4>الموقع</h4><ul><li><a href="index.html">الرئيسية</a></li><li><a href="index.html#about">عن المبادرة</a></li><li><a href="opportunities.html">مكتبة الفرص</a></li></ul></div>
+      <div><h4>الأقسام</h4><ul><li><a href="opportunities.html?cat=scholarship">منح دراسية</a></li><li><a href="opportunities.html?cat=volunteer">فرص تطوع</a></li><li><a href="opportunities.html?cat=course">كورسات</a></li><li><a href="opportunities.html?cat=competition">مسابقات</a></li></ul></div>
+      <div><h4>المبادرة</h4><ul><li><a href="index.html#faq">أسئلة شائعة</a></li><li><a href="index.html#contact">تواصل معنا</a></li><li><a href="dashboard.html">لوحة التحكم</a></li></ul></div>
+    </div>
+    <div class="foot-bot"><span>© 2026 Opportunity Hub</span><span>نسخة معاينة — الموقع تحت التطوير</span></div>
+  </div>
+</footer>
+<div class="mbg" id="mbg"><div class="modal" id="modal"></div></div>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/library.js"></script>
+</body>
+</html>
