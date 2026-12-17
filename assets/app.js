@@ -21,16 +21,33 @@
   window.OH = {
     card: function(it){
       var dl = deadlineInfo(it);
-      return '<article class="card">'
-        + '<div class="card-top"><span class="tag '+it.cat+'">'+esc(catName[it.cat])+'</span>'
-        + '<span class="status '+dl.cls+'"><i></i>'+esc(dl.text)+'</span></div>'
-        + '<h3>'+esc(it.title)+'</h3>'
-        + '<div class="prov">'+esc(it.provider)+' · '+esc(it.country)+'</div>'
-        + '<div class="meta"><div><svg><use href="#i-cal"/></svg>'+esc(it.deadlineText||'التقديم مفتوح')+'</div>'
-        + '<div><svg><use href="#i-globe"/></svg>'+(it.mode==='online'?'أونلاين':it.mode==='hybrid'?'حضوري وأونلاين':'حضوري')+'</div></div>'
-        + '<div class="card-foot"><button class="go" data-open="'+it.id+'">التفاصيل <svg><use href="#i-arrow"/></svg></button>'
-        + '<a class="go" style="opacity:.75" href="'+it.official+'" target="_blank" rel="noopener">الموقع الرسمي</a></div>'
-        + '</article>';
+      var em = {scholarship:'🎓', volunteer:'🤝', course:'📚', competition:'🏆'}[it.cat] || '📌';
+      var sp = {scholarship:['#5B0BE8','#3A0699'], volunteer:['#0EA5A0','#066B68'], course:['#2563EB','#143F9E'], competition:['#F59E0B','#9A5B00']}[it.cat] || ['#5B0BE8','#3A0699'];
+      var blurb = (it.summary||'').slice(0,130) + ((it.summary||'').length>130?'…':'');
+      var modeTxt = it.mode==='online'?'أونلاين':it.mode==='hybrid'?'حضوري وأونلاين':'حضوري';
+      var dateTxt = it.deadline ? new Date(it.deadline+'T00:00:00').toLocaleDateString('ar-EG',{day:'numeric',month:'long',year:'numeric'}) : '';
+      return '<article class="card book" style="--sp:'+sp[0]+';--sp-d:'+sp[1]+'">'
+        + '<div class="spine" aria-hidden="true"><span class="em">'+em+'</span></div>'
+        + '<div class="book-body">'
+        +   '<div class="book-top"><span class="tag '+it.cat+'">'+esc(catName[it.cat])+'</span>'
+        +     '<span class="status '+dl.cls+'"><i></i>'+esc(dl.text)+'</span></div>'
+        +   '<h3>'+esc(it.title)+'</h3>'
+        +   '<p class="blurb">'+esc(blurb)+'</p>'
+        +   '<div class="book-tags">'
+        +     '<span class="chip">📍 '+esc(modeTxt)+'</span>'
+        +     '<span class="chip">🌍 '+esc(it.country)+'</span>'
+        +     '<span class="chip">🏛️ '+esc(it.provider)+'</span>'
+        +   '</div>'
+        +   '<div class="src">⭐ المصدر الرسمي: '+esc(it.provider)+'</div>'
+        +   '<div class="book-foot">'
+        +     '<span class="due"><span class="due-k">آخر موعد</span>'
+        +       '<span class="due-v '+dl.cls+'">'+esc(it.deadline ? dl.text : 'مفتوح')+'</span>'
+        +       (dateTxt ? '<span class="due-date">'+esc(dateTxt)+'</span>' : '<span class="due-date">'+esc(it.deadlineText||'حسب الموقع الرسمي')+'</span>')
+        +     '</span>'
+        +     '<span class="book-acts"><button class="go" data-open="'+it.id+'">التفاصيل <svg><use href="#i-arrow"/></svg></button>'
+        +     '<a class="go ghost" href="'+it.official+'" target="_blank" rel="noopener">الموقع</a></span>'
+        +   '</div>'
+        + '</div></article>';
     },
     open: function(id){
       var it = D.items.filter(function(x){return x.id===id;})[0];
