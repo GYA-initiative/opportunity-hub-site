@@ -67,7 +67,7 @@
         dstats.querySelectorAll('b').forEach(function(b){
           var target=parseInt(b.textContent,10)||0; if(target===0) return;
           var t0=null;
-          function step(ts){ if(!t0)t0=ts; var p=Math.min((ts-t0)/700,1);
+          function step(ts){ if(!t0)t0=ts; var p=Math.min((ts-t0)/1300,1);
             b.textContent=Math.round(target*(1-Math.pow(1-p,3)));
             if(p<1) requestAnimationFrame(step); }
           requestAnimationFrame(step);
