@@ -78,7 +78,7 @@
   // counters
   function countUp(node, target){
     if(STILL){ node.textContent = target; return; }
-    var start = 0, dur = 900, t0 = null;
+    var start = 0, dur = 1400, t0 = null;
     function step(ts){ if(!t0) t0 = ts; var p = Math.min((ts-t0)/dur,1);
       node.textContent = Math.round(start + (target-start)*(1-Math.pow(1-p,3)));
       if(p<1) requestAnimationFrame(step); }
