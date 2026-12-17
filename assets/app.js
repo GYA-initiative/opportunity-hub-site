@@ -10,17 +10,31 @@
   function esc(s){ return String(s||'').replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
 
   function deadlineInfo(it){
-    if(!it.deadline) return {cls:'', text: it.deadlineText || 'مفتوح'};
+    if(!it.deadline) return {cls:'', text: it.deadlineText || ''};
     var d = new Date(it.deadline+'T23:59:59');
     var days = Math.ceil((d - new Date())/86400000);
     if(days < 0) return {cls:'closed', text:'مقفولة'};
     if(days <= 21) return {cls:'soon', text:(window.OH_T?OH_T('due_days',{n:days}):('باقي '+days+' يوم'))};
     return {cls:'', text:'مفتوحة'};
   }
+  // real state only: from a dated deadline, or an explicit status flag. Never from descriptive text.
+  function statusInfo(it){
+    if(it.deadline){
+      var d = new Date(it.deadline+'T23:59:59');
+      var days = Math.ceil((d - new Date())/86400000);
+      if(days < 0) return {cls:'closed', text:'مقفولة'};
+      if(days <= 21) return {cls:'soon', text:'قريب'};
+      return {cls:'', text:'مفتوح'};
+    }
+    if(it.status === 'open') return {cls:'', text:'مفتوح'};
+    if(it.status === 'soon') return {cls:'soon', text:'قريب'};
+    if(it.status === 'closed') return {cls:'closed', text:'مقفولة'};
+    return null;
+  }
 
   window.OH = {
     card: function(it){
-      var dl = deadlineInfo(it);
+      var dl = deadlineInfo(it), st = statusInfo(it);
       var em = {scholarship:'🎓', volunteer:'🤝', course:'📚', competition:'🏆'}[it.cat] || '📌';
       var sp = {scholarship:['#5B0BE8','#3A0699'], volunteer:['#0EA5A0','#066B68'], course:['#2563EB','#143F9E'], competition:['#F59E0B','#9A5B00']}[it.cat] || ['#5B0BE8','#3A0699'];
       var blurb = (it.summary||'').slice(0,130) + ((it.summary||'').length>130?'…':'');
@@ -30,7 +44,7 @@
         + '<div class="spine" aria-hidden="true"><span class="em">'+em+'</span></div>'
         + '<div class="book-body">'
         +   '<div class="book-top"><span class="tag '+it.cat+'">'+esc(catName[it.cat])+'</span>'
-        +     '<span class="status '+dl.cls+'"><i></i>'+esc(dl.text)+'</span></div>'
+        +     (st ? '<span class="status '+st.cls+'"><i></i>'+esc(st.text)+'</span>' : '')+'</div>'
         +   '<h3>'+esc(it.title)+'</h3>'
         +   '<p class="blurb">'+esc(blurb)+'</p>'
         +   '<div class="book-tags">'
@@ -41,8 +55,8 @@
         +   '<div class="src">⭐ المصدر الرسمي: '+esc(it.provider)+'</div>'
         +   '<div class="book-foot">'
         +     '<span class="due"><span class="due-k">آخر موعد</span>'
-        +       '<span class="due-v '+dl.cls+'">'+esc(it.deadline ? dl.text : 'مفتوح')+'</span>'
-        +       (dateTxt ? '<span class="due-date">'+esc(dateTxt)+'</span>' : '<span class="due-date">'+esc(it.deadlineText||'حسب الموقع الرسمي')+'</span>')
+        +       '<span class="due-v '+(it.deadline && dl.cls ? dl.cls : '')+'">'+esc(it.deadline ? dateTxt : 'حسب الموقع الرسمي')+'</span>'
+        +       (it.deadline ? (it.deadlineText ? '<span class="due-date">'+esc(it.deadlineText)+'</span>' : '') : (it.deadlineText ? '<span class="due-date">'+esc(it.deadlineText)+'</span>' : ''))
         +     '</span>'
         +     '<span class="book-acts"><button class="go" data-open="'+it.id+'">التفاصيل <svg><use href="#i-arrow"/></svg></button>'
         +     '<a class="go ghost" href="'+it.official+'" target="_blank" rel="noopener">الموقع</a></span>'
@@ -52,22 +66,49 @@
     open: function(id){
       var it = D.items.filter(function(x){return x.id===id;})[0];
       if(!it) return;
-      var dl = deadlineInfo(it);
+      var st = statusInfo(it);
       var bg = document.getElementById('mbg'), m = document.getElementById('modal');
-      m.innerHTML = '<div class="modal-top"><div><span class="tag '+it.cat+'">'+esc(catName[it.cat])+'</span>'
+      var dateTxt = it.deadline ? new Date(it.deadline+'T00:00:00').toLocaleDateString(window.OH_LOCALE||'ar-EG',{day:'numeric',month:'long',year:'numeric'}) : '';
+      function sec(title, items){
+        if(!items || !items.length) return '';
+        return '<div class="msec"><h4>'+esc(title)+'</h4><ul>'+items.map(function(p){return '<li>'+esc(p)+'</li>';}).join('')+'</ul></div>';
+      }
+      function facts(rows){
+        rows = (rows||[]).filter(function(r){return r && r[1];});
+        if(!rows.length) return '';
+        return '<div class="kv">'+rows.map(function(r){return '<div><span>'+esc(r[0])+'</span><b>'+esc(r[1])+'</b></div>';}).join('')+'</div>';
+      }
+      var head = '<div class="modal-top"><div><span class="tag '+it.cat+'">'+esc(catName[it.cat])+'</span>'
         + '<h2>'+esc(it.title)+'</h2><div class="prov" style="color:var(--muted);font-weight:700;font-size:14px">'+esc(it.provider)+'</div></div>'
-        + '<button class="x" id="mx" aria-label="إغلاق"><svg><use href="#i-close"/></svg></button></div>'
-        + '<div class="modal-body"><p>'+esc(it.summary)+'</p>'
-        + '<h4>أهم النقاط</h4><ul>'+(it.points||[]).map(function(p){return '<li>'+esc(p)+'</li>';}).join('')+'</ul>'
-        + '<div class="kv"><div><span>الدولة</span><b>'+esc(it.country)+'</b></div>'
-        + '<div><span>نوع الحضور</span><b>'+(it.mode==='online'?'أونلاين':it.mode==='hybrid'?'حضوري وأونلاين':'حضوري')+'</b></div>'
-        + '<div><span>الموعد</span><b>'+esc(it.deadlineText||'مفتوح')+'</b></div>'
-        + '<div><span>الحالة</span><b>'+esc(dl.text)+'</b></div></div>'
-        + '<div style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap">'
-        + '<a class="btn btn-primary" href="'+it.official+'" target="_blank" rel="noopener">قدّم من الموقع الرسمي</a>'
-        + '<a class="btn btn-outline" href="'+it.official+'" target="_blank" rel="noopener">تفاصيل الجهة</a></div>'
-        + '<p style="margin-top:16px;font-size:13px;color:var(--muted)">المواعيد والشروط بتتغير، راجع صفحة الفرصة الرسمية قبل التقديم.</p>'
+        + '<button class="x" id="mx" aria-label="إغلاق"><svg><use href="#i-close"/></svg></button></div>';
+
+      var body = '<div class="modal-body">';
+      body += '<p class="mlead">'+esc(it.about || it.summary)+'</p>';
+      if(it.about && it.summary && it.about !== it.summary) body += '<p class="msub">'+esc(it.summary)+'</p>';
+      body += sec('أهم النقاط', it.points);
+      body += facts([
+        ['الدولة', it.country],
+        ['نوع الحضور', it.mode==='online'?'أونلاين':it.mode==='hybrid'?'حضوري وأونلاين':'حضوري'],
+        ['الجهة المانحة', it.provider],
+        ['المستوى الدراسي', it.level],
+        ['مدة البرنامج', it.duration],
+        ['لغة الدراسة', it.language],
+        ['التمويل', it.fundingShort],
+        ['الموعد', it.deadline ? dateTxt : (it.deadlineText || 'حسب الموقع الرسمي')],
+        ['الحالة', st ? st.text : '']
+      ]);
+      body += sec('الشروط والمؤهلات', it.eligibility);
+      body += sec('التمويل والتغطية', it.funding);
+      body += sec('خطوات التقديم', it.steps);
+      body += sec('المستندات المطلوبة', it.docs);
+      body += sec('المواعيد المهمة', it.dates);
+      body += sec('ملاحظات', it.notes);
+      body += '<div class="mfoot"><a class="btn btn-primary" href="'+it.official+'" target="_blank" rel="noopener">قدّم من الموقع الرسمي</a>'
+        + '<a class="btn btn-outline" href="'+it.official+'" target="_blank" rel="noopener">صفحة الجهة الرسمية</a></div>'
+        + '<p class="mnote">المصدر الرسمي: '+esc(it.provider)+' — المواعيد والشروط بتتغير، راجع صفحة الفرصة الرسمية قبل التقديم.</p>'
         + '</div>';
+
+      m.innerHTML = head + body;
       bg.classList.add('open');
       document.body.style.overflow='hidden';
       document.getElementById('mx').onclick = window.OH.close;
