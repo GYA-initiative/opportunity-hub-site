@@ -1,0 +1,151 @@
+/* Opportunity Hub — shared UI */
+(function(){
+  var D = window.OH_DATA || {items:[],cats:[],resources:[]};
+  var catName = {};
+  D.cats.forEach(function(c){ catName[c.key] = c.short || c.name; });
+  var STILL = /[?&]still/.test(location.search);
+  var ICONS = {scholarship:'i-cap', volunteer:'i-hands', course:'i-book', competition:'i-trophy'};
+
+  function el(html){ var d=document.createElement('div'); d.innerHTML=html.trim(); return d.firstChild; }
+  function esc(s){ return String(s||'').replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+  function deadlineInfo(it){
+    if(!it.deadline) return {cls:'', text: it.deadlineText || 'مفتوح'};
+    var d = new Date(it.deadline+'T23:59:59');
+    var days = Math.ceil((d - new Date())/86400000);
+    if(days < 0) return {cls:'closed', text:'مقفولة'};
+    if(days <= 21) return {cls:'soon', text:'باقي '+days+' يوم'};
+    return {cls:'', text:'مفتوحة'};
+  }
+
+  window.OH = {
+    card: function(it){
+      var dl = deadlineInfo(it);
+      return '<article class="card">'
+        + '<div class="card-top"><span class="tag '+it.cat+'">'+esc(catName[it.cat])+'</span>'
+        + '<span class="status '+dl.cls+'"><i></i>'+esc(dl.text)+'</span></div>'
+        + '<h3>'+esc(it.title)+'</h3>'
+        + '<div class="prov">'+esc(it.provider)+' · '+esc(it.country)+'</div>'
+        + '<div class="meta"><div><svg><use href="#i-cal"/></svg>'+esc(it.deadlineText||'التقديم مفتوح')+'</div>'
+        + '<div><svg><use href="#i-globe"/></svg>'+(it.mode==='online'?'أونلاين':it.mode==='hybrid'?'حضوري وأونلاين':'حضوري')+'</div></div>'
+        + '<div class="card-foot"><button class="go" data-open="'+it.id+'">التفاصيل <svg><use href="#i-arrow"/></svg></button>'
+        + '<a class="go" style="opacity:.75" href="'+it.official+'" target="_blank" rel="noopener">الموقع الرسمي</a></div>'
+        + '</article>';
+    },
+    open: function(id){
+      var it = D.items.filter(function(x){return x.id===id;})[0];
+      if(!it) return;
+      var dl = deadlineInfo(it);
+      var bg = document.getElementById('mbg'), m = document.getElementById('modal');
+      m.innerHTML = '<div class="modal-top"><div><span class="tag '+it.cat+'">'+esc(catName[it.cat])+'</span>'
+        + '<h2>'+esc(it.title)+'</h2><div class="prov" style="color:var(--muted);font-weight:700;font-size:14px">'+esc(it.provider)+'</div></div>'
+        + '<button class="x" id="mx" aria-label="إغلاق"><svg><use href="#i-close"/></svg></button></div>'
+        + '<div class="modal-body"><p>'+esc(it.summary)+'</p>'
+        + '<h4>أهم النقاط</h4><ul>'+(it.points||[]).map(function(p){return '<li>'+esc(p)+'</li>';}).join('')+'</ul>'
+        + '<div class="kv"><div><span>الدولة</span><b>'+esc(it.country)+'</b></div>'
+        + '<div><span>نوع الحضور</span><b>'+(it.mode==='online'?'أونلاين':it.mode==='hybrid'?'حضوري وأونلاين':'حضوري')+'</b></div>'
+        + '<div><span>الموعد</span><b>'+esc(it.deadlineText||'مفتوح')+'</b></div>'
+        + '<div><span>الحالة</span><b>'+esc(dl.text)+'</b></div></div>'
+        + '<div style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap">'
+        + '<a class="btn btn-primary" href="'+it.official+'" target="_blank" rel="noopener">قدّم من الموقع الرسمي</a>'
+        + '<a class="btn btn-outline" href="'+it.official+'" target="_blank" rel="noopener">تفاصيل الجهة</a></div>'
+        + '<p style="margin-top:16px;font-size:13px;color:var(--muted)">المواعيد والشروط بتتغير، راجع صفحة الفرصة الرسمية قبل التقديم.</p>'
+        + '</div>';
+      bg.classList.add('open');
+      document.body.style.overflow='hidden';
+      document.getElementById('mx').onclick = window.OH.close;
+    },
+    close: function(){ document.getElementById('mbg').classList.remove('open'); document.body.style.overflow=''; }
+  };
+
+  document.addEventListener('click', function(e){
+    var t = e.target.closest('[data-open]');
+    if(t){ window.OH.open(t.getAttribute('data-open')); }
+    if(e.target.id==='mbg'){ window.OH.close(); }
+  });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape') window.OH.close(); });
+
+  // burger
+  var b = document.getElementById('burger'), mm = document.getElementById('mmenu');
+  if(b) b.onclick = function(){ mm.classList.toggle('open'); };
+
+  // header shadow
+  window.addEventListener('scroll', function(){
+    var h = document.getElementById('head');
+    if(h) h.classList.toggle('scrolled', window.scrollY > 8);
+  });
+
+  // counters
+  function countUp(node, target){
+    if(STILL){ node.textContent = target; return; }
+    var start = 0, dur = 900, t0 = null;
+    function step(ts){ if(!t0) t0 = ts; var p = Math.min((ts-t0)/dur,1);
+      node.textContent = Math.round(start + (target-start)*(1-Math.pow(1-p,3)));
+      if(p<1) requestAnimationFrame(step); }
+    requestAnimationFrame(step);
+  }
+  var stats = document.getElementById('stats');
+  if(stats){
+    var n = D.items.length;
+    var per = {}; D.items.forEach(function(i){ per[i.cat]=(per[i.cat]||0)+1; });
+    var vals = [n, per.scholarship||0, per.competition||0, D.resources.length];
+    var bs = stats.querySelectorAll('b');
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting){ bs.forEach(function(node,i){ countUp(node, vals[i]); }); io.disconnect(); } });
+    }, {threshold:.4});
+    io.observe(stats);
+  }
+
+  // categories
+  var cg = document.getElementById('catGrid');
+  if(cg){
+    D.cats.forEach(function(c){
+      var n = D.items.filter(function(i){return i.cat===c.key;}).length;
+      cg.appendChild(el('<a class="cat" data-cat="'+c.key+'" href="opportunities.html?cat='+c.key+'">'
+        + '<span class="ico"><svg><use href="#'+ICONS[c.key]+'"/></svg></span>'
+        + '<h3>'+esc(c.name)+'</h3><p>'+esc(c.desc)+'</p><b class="n">'+n+' فرصة</b></a>'));
+    });
+  }
+
+  // latest cards
+  var latest = document.getElementById('latest');
+  if(latest){
+    D.items.slice(0,6).forEach(function(it){ latest.appendChild(el(window.OH.card(it))); });
+  }
+
+  // resources
+  var rg = document.getElementById('resGrid');
+  if(rg){
+    var RICON = {code:'i-code', book:'i-book', cap:'i-cap', brief:'i-brief'};
+    D.resources.forEach(function(r){
+      rg.appendChild(el('<a href="'+r.url+'" target="_blank" rel="noopener">'
+        + '<span class="ico"><svg><use href="#'+(RICON[r.icon]||'i-book')+'"/></svg></span>'
+        + '<span><h3>'+esc(r.name)+'</h3><p>'+esc(r.desc)+'</p></span></a>'));
+    });
+  }
+
+  // search
+  var hs = document.getElementById('homeSearch'), hb = document.getElementById('homeSearchBtn');
+  function goSearch(){ var q = (hs.value||'').trim(); location.href = 'opportunities.html' + (q ? '?q='+encodeURIComponent(q) : ''); }
+  if(hb) hb.onclick = goSearch;
+  if(hs) hs.addEventListener('keydown', function(e){ if(e.key==='Enter') goSearch(); });
+
+  // contact form (preview: saves locally, no backend yet)
+  var cf = document.getElementById('contactForm');
+  if(cf) cf.addEventListener('submit', function(e){
+    e.preventDefault();
+    var data = {name:cf.name.value, email:cf.email.value, type:cf.type.value, message:cf.message.value, at:new Date().toISOString()};
+    var list = JSON.parse(localStorage.getItem('oh_messages')||'[]'); list.unshift(data);
+    localStorage.setItem('oh_messages', JSON.stringify(list));
+    cf.reset(); document.getElementById('cDone').style.display='block';
+  });
+
+  // reveal
+  var rvs = document.querySelectorAll('.rv');
+  if(STILL){ rvs.forEach(function(n){ n.classList.add('in'); }); }
+  else if('IntersectionObserver' in window){
+    var ro = new IntersectionObserver(function(es){ es.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); ro.unobserve(en.target); } }); }, {threshold:.12});
+    rvs.forEach(function(n){ ro.observe(n); });
+  } else { rvs.forEach(function(n){ n.classList.add('in'); }); }
+  setTimeout(function(){ rvs.forEach(function(n){ n.classList.add('in'); }); }, 1400);
+})();
