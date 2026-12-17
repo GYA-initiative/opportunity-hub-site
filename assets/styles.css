@@ -462,3 +462,37 @@ tbody tr:last-child td{border-bottom:0}
 @keyframes numPop{0%{transform:scale(1)}32%{transform:scale(1.4);color:#7C3AED}68%{transform:scale(.96)}100%{transform:scale(1)}}
 @keyframes cellLift{0%{transform:translateY(0)}30%{transform:translateY(-11px)}100%{transform:translateY(0)}}
 .dstat b.pop{animation:numPop .8s var(--e) both}
+
+
+/* ================= opportunity cards: book style ================= */
+.card.book{display:flex;flex-direction:row;gap:0;padding:0;overflow:hidden;border:2px solid #EDE7FB;border-radius:18px;
+  box-shadow:4px 6px 0 rgba(18,0,58,.06);align-items:stretch}
+.card.book::before{display:none}
+.card.book:hover{transform:translate(-2px,-4px);box-shadow:8px 10px 0 rgba(91,11,232,.14)}
+.card.book .spine{flex:0 0 54px;background:linear-gradient(180deg,var(--sp),var(--sp-d));display:flex;align-items:flex-start;
+  justify-content:center;padding-top:18px;position:relative}
+.card.book .spine::after{content:"";position:absolute;inset-inline-end:0;top:0;bottom:0;width:5px;background:rgba(255,255,255,.18)}
+.card.book .spine .em{font-size:22px;line-height:1;filter:drop-shadow(0 2px 4px rgba(0,0,0,.25))}
+.card.book .book-body{flex:1;min-width:0;padding:18px 18px 14px;display:flex;flex-direction:column;gap:9px;text-align:start}
+.book-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.card.book h3{margin:0;font-size:16.5px;font-weight:800;line-height:1.45;color:var(--navy2)}
+.card.book .blurb{margin:0;font-size:13px;line-height:1.7;color:var(--ink2)}
+.book-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.book-tags .chip{font-size:11.5px;font-weight:700;background:#F7F4FF;border:1px solid #EDE7FB;color:#4A4270;
+  padding:4px 9px;border-radius:999px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card.book .src{font-size:11.5px;font-weight:700;color:var(--muted)}
+.book-foot{margin-top:auto;padding-top:12px;border-top:1px dashed #EFEAFB;display:flex;align-items:flex-end;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.due{display:flex;flex-direction:column;gap:1px;min-width:0}
+.due-k{font-size:10.5px;font-weight:800;color:var(--muted);letter-spacing:.02em}
+.due-v{font-size:13px;font-weight:800;color:var(--cyan-d)}
+.due-v.soon{color:var(--warn)}.due-v.closed{color:var(--off)}
+.due-date{font-size:11px;color:var(--muted);font-weight:700}
+.book-acts{display:flex;align-items:center;gap:10px;flex:0 0 auto}
+.card.book .go.ghost{color:var(--muted);font-weight:700;font-size:12.5px}
+@media(max-width:640px){
+  .card.book .spine{flex:0 0 44px;padding-top:14px}
+  .card.book .spine .em{font-size:18px}
+  .card.book .book-body{padding:15px 14px 12px}
+  .card.book h3{font-size:15.5px}
+  .card.book .blurb{font-size:12.5px}
+}
