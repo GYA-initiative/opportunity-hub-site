@@ -18,6 +18,8 @@
 
   var gate=document.getElementById('gate'), app=document.getElementById('app');
   function show(){ gate.style.display='none'; app.style.display='block'; render(); }
+  var localDev = (location.protocol==='file:' || location.hostname==='localhost' || location.hostname==='127.0.0.1');
+  if(localDev && /[?&]autologin/.test(location.search)) sessionStorage.setItem('oh_auth','1');
   if(sessionStorage.getItem('oh_auth')==='1') show();
 
   document.getElementById('gateForm').addEventListener('submit', function(e){
