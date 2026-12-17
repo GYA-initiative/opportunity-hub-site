@@ -398,11 +398,17 @@ tbody tr:last-child td{border-bottom:0}
 @keyframes markPop{from{opacity:0;transform:scale(.6) rotate(-8deg)}to{opacity:1;transform:none}}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 @keyframes drift{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(-28px,22px,0) scale(1.07)}}
+@keyframes riseSoft{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){
-  .rv,.stagger>*{opacity:0;transform:none;transition:opacity .5s linear}
-  .rv.in,.stagger.in>*{opacity:1}
-  .hero::before,.hero::after,.float{animation:none!important}
-  .art-card,.art-card svg.mark,.hero-copy>*,.stats{animation:fadeIn .6s ease both!important}
+  .rv{opacity:0;transform:translateY(16px);transition:opacity .6s linear,transform .6s ease}
+  .rv.in{opacity:1;transform:none}
+  .stagger>*{opacity:0;transform:translateY(12px);transition:opacity .55s linear,transform .55s ease}
+  .stagger.in>*{opacity:1;transform:none}
+  .hero::before,.hero::after{animation:none!important}
+  .float{animation:bob 9s ease-in-out infinite!important}
+  .art-card,.art-card svg.mark,.hero-copy>*,.stats{animation:riseSoft .8s ease both!important}
+  .art-card svg.mark{animation:fadeIn .6s ease both!important}
+  .ticker-track{animation-duration:70s!important}
 }
 /* dashboard motion */
 .dstat b{transition:opacity .3s}
@@ -410,3 +416,21 @@ tbody tr:last-child td{border-bottom:0}
 .panel{animation:rise .6s cubic-bezier(.16,.84,.3,1) both}
 .panel:nth-of-type(2){animation-delay:.08s}
 .panel:nth-of-type(3){animation-delay:.16s}
+
+
+/* ================= always-on motion ================= */
+.kicker i{animation:pulseDot 2.2s ease-in-out infinite}
+@keyframes pulseDot{0%,100%{box-shadow:0 0 0 4px rgba(34,211,238,.18);transform:scale(1)}50%{box-shadow:0 0 0 9px rgba(34,211,238,.06);transform:scale(1.18)}}
+.ticker{overflow:hidden;background:linear-gradient(90deg,#0B0730,#2A1266 50%,#0B0730);padding:15px 0;position:relative}
+.ticker::before,.ticker::after{content:"";position:absolute;top:0;bottom:0;width:56px;z-index:2;pointer-events:none}
+.ticker::before{inset-inline-start:0;background:linear-gradient(to left,rgba(11,7,48,0),#0B0730)}
+.ticker::after{inset-inline-end:0;background:linear-gradient(to right,rgba(11,7,48,0),#0B0730)}
+.ticker-track{display:flex;width:max-content;animation:slideX 34s linear infinite}
+.ticker-track>span{display:inline-flex;align-items:center;gap:12px;padding:0 30px;color:#fff;font-weight:800;font-size:14.5px;white-space:nowrap}
+.ticker-track>span i{width:7px;height:7px;border-radius:50%;background:var(--cyan);display:block;flex:0 0 7px}
+@keyframes slideX{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+@media(max-width:640px){
+  .ticker{padding:13px 0}
+  .ticker-track>span{font-size:13px;padding:0 18px}
+  .ticker::before,.ticker::after{width:32px}
+}
