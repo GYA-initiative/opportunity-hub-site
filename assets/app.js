@@ -76,13 +76,24 @@
   });
 
   // counters
-  function countUp(node, target){
+  function countUp(node, target, delay){
     if(STILL){ node.textContent = target; return; }
-    var start = 0, dur = 1400, t0 = null;
-    function step(ts){ if(!t0) t0 = ts; var p = Math.min((ts-t0)/dur,1);
-      node.textContent = Math.round(start + (target-start)*(1-Math.pow(1-p,3)));
-      if(p<1) requestAnimationFrame(step); }
-    requestAnimationFrame(step);
+    node.textContent = '0';
+    var dur = 1100, t0 = null;
+    setTimeout(function(){
+      function step(ts){
+        if(!t0) t0 = ts;
+        var p = Math.min((ts-t0)/dur, 1);
+        node.textContent = Math.round(target*(1-Math.pow(1-p,3)));
+        if(p<1){ requestAnimationFrame(step); }
+        else {
+          node.textContent = target;
+          node.classList.remove('pop'); void node.offsetWidth; node.classList.add('pop');
+          setTimeout(function(){ node.classList.remove('pop'); }, 900);
+        }
+      }
+      requestAnimationFrame(step);
+    }, delay||0);
   }
   var stats = document.getElementById('stats');
   if(stats){
@@ -90,10 +101,24 @@
     var per = {}; D.items.forEach(function(i){ per[i.cat]=(per[i.cat]||0)+1; });
     var vals = [n, per.scholarship||0, per.competition||0, D.resources.length];
     var bs = stats.querySelectorAll('b');
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(en){ if(en.isIntersecting){ bs.forEach(function(node,i){ countUp(node, vals[i]); }); io.disconnect(); } });
-    }, {threshold:.4});
-    io.observe(stats);
+    var cells = stats.querySelectorAll(':scope > div');
+    function playStats(){
+      if(STILL) return;
+      bs.forEach(function(node,i){ countUp(node, vals[i], i*150); });
+      Array.prototype.forEach.call(cells, function(c,i){
+        c.style.animation='none'; void c.offsetWidth;
+        c.style.animation='cellLift .95s cubic-bezier(.16,.84,.3,1) both '+(i*0.12)+'s';
+      });
+    }
+    if('IntersectionObserver' in window){
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(en){
+          if(en.isIntersecting){ playStats(); }
+          else { bs.forEach(function(node){ node.textContent='0'; node.classList.remove('pop'); }); }
+        });
+      }, {threshold:.45});
+      io.observe(stats);
+    } else { playStats(); }
   }
 
   // categories
