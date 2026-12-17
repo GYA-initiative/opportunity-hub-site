@@ -38,7 +38,7 @@
     var shown = list.slice(0, state.page*state.per);
     grid.innerHTML = '';
     shown.forEach(function(it){ grid.insertAdjacentHTML('beforeend', window.OH.card(it)); });
-    countEl.textContent = list.length ? ('بنعرض '+shown.length+' من '+list.length+' فرصة') : '';
+    countEl.textContent = list.length ? (window.OH_T?OH_T('showing',{a:shown.length,b:list.length}):('بنعرض '+shown.length+' من '+list.length+' فرصة')) : '';
     emptyEl.style.display = list.length ? 'none' : 'block';
     moreBtn.style.display = shown.length < list.length ? 'inline-flex' : 'none';
     if(params.get('still')!==null){ /* keep layout stable in captures */ }
