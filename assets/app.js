@@ -191,3 +191,34 @@
   } else { rvs.forEach(function(n){ n.classList.add('in'); }); }
   setTimeout(function(){ rvs.forEach(function(n){ n.classList.add('in'); }); }, 1400);
 })();
+
+
+/* team flags: tap/click popover, keyboard + outside click */
+(function(){
+  var lastTouch = 0;
+  function closeAll(except){
+    document.querySelectorAll('.tm-card.pop-open').forEach(function(c){
+      if(c===except) return;
+      c.classList.remove('pop-open');
+      var b=c.querySelector('.tm-flag-btn'); if(b) b.setAttribute('aria-expanded','false');
+    });
+  }
+  function handle(e){
+    var t = e.target;
+    if(!t || !t.closest) { closeAll(null); return; }
+    var btn = t.closest('.tm-flag-btn');
+    var card = btn ? btn.closest('.tm-card') : null;
+    if(btn && card){
+      if(e.cancelable && e.type === 'touchend') e.preventDefault();
+      var open = card.classList.contains('pop-open');
+      closeAll(card);
+      card.classList.toggle('pop-open', !open);
+      btn.setAttribute('aria-expanded', String(!open));
+      return;
+    }
+    closeAll(null);
+  }
+  document.addEventListener('touchend', function(e){ lastTouch = Date.now(); handle(e); }, {passive:false});
+  document.addEventListener('click', function(e){ if(Date.now() - lastTouch < 600) return; handle(e); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape'){ closeAll(null); } });
+})();
