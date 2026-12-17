@@ -74,7 +74,7 @@
         return '<div class="msec"><h4>'+esc(title)+'</h4><ul>'+items.map(function(p){return '<li>'+esc(p)+'</li>';}).join('')+'</ul></div>';
       }
       function facts(rows){
-        rows = (rows||[]).filter(function(r){return r && r[1];});
+        rows = (rows||[]).filter(function(r){return r && r[0];});
         if(!rows.length) return '';
         return '<div class="kv">'+rows.map(function(r){return '<div><span>'+esc(r[0])+'</span><b>'+esc(r[1])+'</b></div>';}).join('')+'</div>';
       }
@@ -86,22 +86,25 @@
       body += '<p class="mlead">'+esc(it.about || it.summary)+'</p>';
       if(it.about && it.summary && it.about !== it.summary) body += '<p class="msub">'+esc(it.summary)+'</p>';
       body += sec('أهم النقاط', it.points);
-      body += facts([
-        ['الدولة', it.country],
-        ['نوع الحضور', it.mode==='online'?'أونلاين':it.mode==='hybrid'?'حضوري وأونلاين':'حضوري'],
+      var quick = [
+        ['القسم', catName[it.cat]],
         ['الجهة المانحة', it.provider],
-        ['المستوى الدراسي', it.level],
-        ['مدة البرنامج', it.duration],
-        ['لغة الدراسة', it.language],
-        ['التمويل', it.fundingShort],
-        ['الموعد', it.deadline ? dateTxt : (it.deadlineText || 'حسب الموقع الرسمي')],
-        ['الحالة', st ? st.text : '']
-      ]);
-      body += sec('الشروط والمؤهلات', it.eligibility);
+        ['الدولة', it.country],
+        ['طريقة الحضور', it.mode==='online'?'أونلاين':it.mode==='hybrid'?'حضوري وأونلاين':'حضوري'],
+        ['المستوى / الفئة', it.level || 'غير مذكور'],
+        ['مدة البرنامج', it.duration || 'غير مذكور'],
+        ['لغة الدراسة', it.language || 'غير مذكور'],
+        ['التمويل', it.fundingShort || 'غير مذكور'],
+        ['الموعد', it.deadline ? dateTxt : (it.deadlineText || 'غير مذكور')],
+        ['الحالة', st ? st.text : 'غير مذكور']
+      ];
+      body += '<div class="msec"><h4>بطاقة سريعة</h4>'+facts(quick)+'</div>';
       body += sec('التمويل والتغطية', it.funding);
-      body += sec('خطوات التقديم', it.steps);
-      body += sec('المستندات المطلوبة', it.docs);
+      body += sec('الشروط والمؤهلات', it.eligibility);
       body += sec('المواعيد المهمة', it.dates);
+      body += sec('المستندات المطلوبة', it.docs);
+      body += sec('خطوات التقديم', it.steps);
+      body += sec('التكاليف ورسوم التقديم', it.costs);
       body += sec('ملاحظات', it.notes);
       body += '<div class="mfoot"><a class="btn btn-primary" href="'+it.official+'" target="_blank" rel="noopener">قدّم من الموقع الرسمي</a>'
         + '<a class="btn btn-outline" href="'+it.official+'" target="_blank" rel="noopener">صفحة الجهة الرسمية</a></div>'
