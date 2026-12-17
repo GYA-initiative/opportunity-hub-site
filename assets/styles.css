@@ -637,3 +637,10 @@ h1,h2,h3,h4,h5,p,li,b,span,em,label,a,button,.tile b,.tile span{overflow-wrap:br
 .msec li{font-size:14.5px;line-height:1.75;color:var(--ink2)}
 .mfoot{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
 .mnote{margin-top:16px;font-size:12.5px;color:var(--muted);line-height:1.7}
+/* discreet dashboard entry */
+.foot-login-wrap{padding-block:0 26px;display:flex;justify-content:center}
+.foot-login{display:inline-flex;align-items:center;gap:7px;padding:9px 18px;border-radius:999px;border:1px solid var(--line);
+  font-size:13px;font-weight:800;color:var(--muted);background:#fff;transition:.2s var(--e)}
+.foot-login:hover{color:var(--violet);border-color:#C9D6FF;transform:translateY(-1px)}
+.mmenu-login a{display:flex;justify-content:center;align-items:center;padding:14px 22px;font-weight:800;font-size:14px;color:var(--muted);border-top:1px solid #EEF2FA}
+.mmenu-login a:hover{color:var(--violet)}
