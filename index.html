@@ -73,7 +73,7 @@
 <main>
 <section class="hero" id="home">
   <div class="wrap hero-in">
-    <div>
+    <div class="hero-copy">
       <span class="kicker"><i></i> مبادرة شبابية للفرص التعليمية</span>
       <h1>فرصتك <em>تبدأ من هنا</em></h1>
       <p class="lead">بنجمعلك المنح الدراسية وفرص التطوع والكورسات والمسابقات والهاكاثونات في مكان واحد، بمعلومات من المصادر الرسمية، عشان توصل للفرصة اللي تناسبك وتقدّم عليها وانت مطمن.</p>
@@ -130,13 +130,13 @@
       </div>
     </div>
     <div class="rv">
-      <div class="about-visual">
+      <div class="about-visual stagger">
         <div class="tile hi"><b>منح</b><span>بكالوريوس · ماجستير · دكتوراه</span></div>
         <div class="tile"><b>مسابقات</b><span>هاكاثونات وتحديات طلابية</span></div>
         <div class="tile"><b>تطوع</b><span>أونلاين وعلى أرض الواقع</span></div>
         <div class="tile cy"><b>تعلّم</b><span>كورسات ومصادر تطوير ذاتي</span></div>
       </div>
-      <div class="values">
+      <div class="values stagger">
         <div class="value"><svg><use href="#i-shield"/></svg><b>مصدر رسمي</b><span>كل فرصة مربوطة بموقعها</span></div>
         <div class="value"><svg><use href="#i-check"/></svg><b>تفاصيل واضحة</b><span>بدون حشو أو معلومات ناقصة</span></div>
         <div class="value"><svg><use href="#i-users"/></svg><b>مجتمع شبابي</b><span>بنكبر مع بعض</span></div>
@@ -152,12 +152,12 @@
       <h2>كل الفرص اللي بتدور عليها في مكان واحد</h2>
       <p>اختار القسم اللي يهمك، أو دوّر بالاسم، وشوف التفاصيل والشروط قبل ما تقدّم.</p>
     </div>
-    <div class="cat-grid" id="catGrid"></div>
+    <div class="cat-grid stagger" id="catGrid"></div>
     <div class="search rv">
       <input id="homeSearch" type="search" placeholder="دوّر على منحة أو كورس أو فرصة تطوع…" aria-label="بحث">
       <button class="btn btn-primary" id="homeSearchBtn"><svg width="18" height="18" style="stroke:#fff;fill:none;stroke-width:2"><use href="#i-search"/></svg> دوّر</button>
     </div>
-    <div class="cards" id="latest"></div>
+    <div class="cards stagger" id="latest"></div>
     <div style="text-align:center;margin-top:34px">
       <a href="opportunities.html" class="btn btn-outline">شوف كل الفرص <svg width="18" height="18" style="stroke:currentColor;fill:none;stroke-width:2"><use href="#i-arrow"/></svg></a>
     </div>
@@ -167,7 +167,7 @@
 <section class="sec" id="how">
   <div class="wrap">
     <div class="head-c rv"><span class="eyebrow">خطوات بسيطة</span><h2>إزاي تستخدم الموقع</h2><p>تلات خطوات وتبقى واقف على أول الطريق.</p></div>
-    <div class="steps rv">
+    <div class="steps rv stagger">
       <div class="step"><b class="n">1</b><h3>اختار القسم</h3><p>منح، تطوع، كورسات، أو مسابقات. تقدر كمان تدوّر باسم الفرصة أو الدولة.</p></div>
       <div class="step"><b class="n">2</b><h3>اقرأ التفاصيل</h3><p>افتح الفرصة وشوف الشروط والمواعيد واللينك الرسمي قبل أي خطوة.</p></div>
       <div class="step"><b class="n">3</b><h3>قدّم من المصدر</h3><p>التقديم بيتم على الموقع الرسمي للجهة، وإحنا بنوصلك له مباشرة.</p></div>
@@ -178,7 +178,7 @@
 <section class="sec tint" id="resources">
   <div class="wrap">
     <div class="head-c rv"><span class="eyebrow">مصادر التعلم</span><h2>تعلّم وطوّر نفسك</h2><p>منصات موثوقة تبدأ منها، معظمها مجاني أو فيه مسار مجاني.</p></div>
-    <div class="res" id="resGrid"></div>
+    <div class="res stagger" id="resGrid"></div>
   </div>
 </section>
 
@@ -247,5 +247,6 @@
 <div class="mbg" id="mbg"><div class="modal" id="modal"></div></div>
 <script src="assets/data.js"></script>
 <script src="assets/app.js"></script>
+<script src="assets/anim.js"></script>
 </body>
 </html>
