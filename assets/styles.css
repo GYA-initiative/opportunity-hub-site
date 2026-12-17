@@ -530,8 +530,8 @@ tbody tr:last-child td{border-bottom:0}
 .tm-card.founder .tm-role{color:var(--violet);font-weight:800}
 .tm-badge{position:absolute;top:12px;inset-inline-end:12px;font-size:10.5px;font-weight:800;color:#fff;
   background:linear-gradient(120deg,#5B0BE8,#7C3AED);padding:4px 9px;border-radius:999px}
-.tm-card.founder .tm-badge{font-size:14px;padding:8px 16px;top:14px;inset-inline-end:14px;letter-spacing:.2px;
-  box-shadow:0 8px 20px rgba(91,11,232,.35);animation:badgePulse 3s ease-in-out infinite}
+.tm-card.founder .tm-badge{position:static;order:-1;font-size:14px;padding:8px 16px;letter-spacing:.2px;
+  box-shadow:0 8px 20px rgba(91,11,232,.35);animation:badgePulse 3s ease-in-out infinite;margin-bottom:2px}
 @keyframes badgePulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
 @media(max-width:900px){.team-grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:640px){
@@ -541,10 +541,26 @@ tbody tr:last-child td{border-bottom:0}
   .tm-card h3{font-size:14px}
   .tm-role{font-size:11.5px}
   .tm-badge{font-size:9.5px;padding:3px 7px;top:9px;inset-inline-end:9px}
-  .tm-card.founder .tm-badge{font-size:12.5px;padding:6px 12px;top:11px;inset-inline-end:11px}
+  .tm-card.founder .tm-badge{font-size:13px;padding:7px 14px}
 }
 
 .tm-flag{width:19px;height:13px;border-radius:2.5px;display:inline-block;vertical-align:-1px;margin-inline-start:6px;
   box-shadow:0 0 0 1px rgba(18,0,58,.10);flex:0 0 auto}
 .tm-card h3{display:flex;align-items:center;justify-content:center;gap:0;flex-wrap:wrap}
 @media(max-width:640px){.tm-flag{width:17px;height:12px}}
+
+
+/* flag + popover */
+.tm-flag-btn{display:inline-flex;align-items:center;justify-content:center;padding:0;margin-inline-start:6px;
+  background:none;border:0;cursor:pointer;border-radius:6px;-webkit-tap-highlight-color:transparent}
+.tm-flag-btn:focus-visible{outline:2px solid var(--violet);outline-offset:3px}
+.tm-flag-btn .tm-flag{width:19px;height:13px;border-radius:2.5px;display:block;
+  box-shadow:0 0 0 1px rgba(18,0,58,.10);transition:transform .3s var(--e)}
+.tm-flag-btn:hover .tm-flag,.tm-flag-btn[aria-expanded="true"] .tm-flag{transform:scale(1.22)}
+.tm-pop{position:absolute;inset-inline:10px;bottom:10px;background:var(--navy2);color:#fff;border-radius:12px;
+  padding:8px 10px;font-size:11.5px;font-weight:700;text-align:center;line-height:1.5;
+  opacity:0;transform:translateY(6px);pointer-events:none;transition:opacity .22s ease,transform .28s var(--e);
+  box-shadow:0 12px 28px rgba(18,0,58,.28);z-index:3}
+.tm-card.pop-open .tm-pop{opacity:1;transform:none;pointer-events:auto}
+.tm-card.pop-open{border-color:#DCD2F7;box-shadow:0 18px 44px rgba(91,11,232,.18)}
+@media(max-width:640px){.tm-flag-btn .tm-flag{width:17px;height:12px}.tm-pop{font-size:11px;padding:7px 8px;inset-inline:8px;bottom:8px}}
