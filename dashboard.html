@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لوحة التحكم | Opportunity Hub</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#12003A">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+<script>if(/[?&]still/.test(location.search))document.documentElement.className="still";</script>
+</head>
+<body class="dash">
+
+<section class="gate" id="gate">
+  <div class="gate-card">
+    <svg viewBox="0 0 120 120" style="width:54px;height:54px"><path d="M14 44a7 7 0 0 1 7-7h9a7 7 0 0 1 7 7v34h34V36a7 7 0 0 1 7-7h9a7 7 0 0 1 7 7v56a7 7 0 0 1-7 7H21a7 7 0 0 1-7-7V44Z" fill="#22D3EE"/><rect x="34" y="60" width="20" height="20" rx="5" fill="#fff"/><rect x="60" y="42" width="20" height="20" rx="5" fill="#fff"/><circle cx="94" cy="34" r="18" fill="#E8262B"/><circle cx="94" cy="34" r="12" fill="#fff"/><circle cx="94" cy="34" r="7" fill="#E8262B"/><circle cx="94" cy="34" r="3" fill="#fff"/><path d="M96 32 118 12l-6 12 6 4-14 6-8-2Z" fill="#3DE8F5"/></svg>
+    <h2>لوحة تحكم Opportunity Hub</h2>
+    <p>ادخل بكلمة المرور عشان تدير الفرص والرسائل.</p>
+    <form id="gateForm">
+      <div class="field"><label for="pw">كلمة المرور</label><input id="pw" type="password" placeholder="••••••••" autocomplete="current-password"></div>
+      <button class="btn btn-primary" type="submit" style="width:100%">دخول</button>
+      <p class="err" id="gerr">كلمة المرور غلط، جرّب تاني.</p>
+    </form>
+    <p style="margin-top:18px;font-size:12.5px;color:var(--muted)">نسخة معاينة: كلمة المرور التجريبية <b>oh2026</b>، والبيانات بتتحفظ على المتصفح لحد ما تتوصل بقاعدة بيانات.</p>
+  </div>
+</section>
+
+<div id="app" style="display:none">
+  <header class="dhead">
+    <div class="wrap">
+      <a class="brand" href="index.html">
+        <svg viewBox="0 0 120 120"><path d="M14 44a7 7 0 0 1 7-7h9a7 7 0 0 1 7 7v34h34V36a7 7 0 0 1 7-7h9a7 7 0 0 1 7 7v56a7 7 0 0 1-7 7H21a7 7 0 0 1-7-7V44Z" fill="#22D3EE"/><rect x="34" y="60" width="20" height="20" rx="5" fill="#fff"/><rect x="60" y="42" width="20" height="20" rx="5" fill="#fff"/><circle cx="94" cy="34" r="18" fill="#E8262B"/><circle cx="94" cy="34" r="12" fill="#fff"/><circle cx="94" cy="34" r="7" fill="#E8262B"/><circle cx="94" cy="34" r="3" fill="#fff"/><path d="M96 32 118 12l-6 12 6 4-14 6-8-2Z" fill="#3DE8F5"/></svg>
+        <span><b>لوحة التحكم</b><span>Opportunity Hub</span></span>
+      </a>
+      <div style="margin-inline-start:auto;display:flex;gap:10px">
+        <a href="index.html" class="btn btn-outline btn-sm">الموقع</a>
+        <button class="btn btn-ghost btn-sm" id="logout" style="border:1px solid var(--line);color:var(--ink2)">خروج</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="dbody wrap">
+    <div class="note">نسخة معاينة: كل تعديل هنا بيتحفظ على المتصفح بس. قبل النشر هنوصلها بقاعدة بيانات حقيقية عشان التعديلات تظهر لكل الزوار.</div>
+    <div class="dstats">
+      <div class="dstat"><span>كل الفرص</span><b id="s-all">0</b></div>
+      <div class="dstat"><span>منح دراسية</span><b id="s-scholarship">0</b></div>
+      <div class="dstat"><span>فرص تطوع</span><b id="s-volunteer">0</b></div>
+      <div class="dstat"><span>كورسات</span><b id="s-course">0</b></div>
+      <div class="dstat"><span>مسابقات</span><b id="s-competition">0</b></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h3>إدارة الفرص</h3>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <input id="dsearch" type="search" placeholder="بحث…" style="height:42px;border:1px solid var(--line);border-radius:12px;padding:0 14px">
+          <button class="btn btn-primary btn-sm" id="addBtn">+ إضافة فرصة</button>
+        </div>
+      </div>
+      <div style="overflow:auto">
+        <table>
+          <thead><tr><th>الفرصة</th><th>النوع</th><th>الدولة</th><th>الحالة</th><th></th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel" id="formPanel" style="display:none">
+      <div class="panel-head"><h3 id="formTitle">إضافة فرصة جديدة</h3><button class="ibtn" id="closeForm"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+      <form id="itemForm">
+        <div class="fgrid">
+          <div class="field full"><label>اسم الفرصة</label><input name="title" required></div>
+          <div class="field"><label>النوع</label><select name="cat"><option value="scholarship">منحة دراسية</option><option value="volunteer">فرصة تطوع</option><option value="course">كورس أو تدريب</option><option value="competition">مسابقة أو هاكاثون</option></select></div>
+          <div class="field"><label>الجهة</label><input name="provider" required></div>
+          <div class="field"><label>الدولة</label><input name="country" placeholder="مصر / تركيا / أونلاين"></div>
+          <div class="field"><label>مكان الفرصة</label><select name="mode"><option value="online">أونلاين</option><option value="onsite">حضوري</option><option value="hybrid">حضوري وأونلاين</option></select></div>
+          <div class="field full"><label>الموعد / آخر موعد</label><input name="deadlineText" placeholder="مثال: التقديم مفتوح حتى 30 يناير"></div>
+          <div class="field full"><label>وصف مختصر</label><textarea name="summary" style="min-height:90px;border:1px solid var(--line);border-radius:13px;padding:12px"></textarea></div>
+          <div class="field full"><label>اللينك الرسمي</label><input name="official" type="url" placeholder="https://"></div>
+          <div class="full" style="display:flex;gap:10px"><button class="btn btn-primary" type="submit">حفظ</button><button class="btn btn-outline" type="button" id="cancelForm">إلغاء</button></div>
+        </div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><h3>رسائل الزوار</h3><span style="font-size:13px;color:var(--muted);font-weight:700" id="msgCount"></span></div>
+      <div style="overflow:auto"><table><thead><tr><th>الاسم</th><th>البريد</th><th>النوع</th><th>الرسالة</th></tr></thead><tbody id="msgs"></tbody></table></div>
+    </div>
+  </div>
+</div>
+<script src="assets/data.js"></script>
+<script src="assets/dash.js"></script>
+</body>
+</html>
