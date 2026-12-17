@@ -14,7 +14,7 @@
     var d = new Date(it.deadline+'T23:59:59');
     var days = Math.ceil((d - new Date())/86400000);
     if(days < 0) return {cls:'closed', text:'مقفولة'};
-    if(days <= 21) return {cls:'soon', text:'باقي '+days+' يوم'};
+    if(days <= 21) return {cls:'soon', text:(window.OH_T?OH_T('due_days',{n:days}):('باقي '+days+' يوم'))};
     return {cls:'', text:'مفتوحة'};
   }
 
@@ -25,7 +25,7 @@
       var sp = {scholarship:['#5B0BE8','#3A0699'], volunteer:['#0EA5A0','#066B68'], course:['#2563EB','#143F9E'], competition:['#F59E0B','#9A5B00']}[it.cat] || ['#5B0BE8','#3A0699'];
       var blurb = (it.summary||'').slice(0,130) + ((it.summary||'').length>130?'…':'');
       var modeTxt = it.mode==='online'?'أونلاين':it.mode==='hybrid'?'حضوري وأونلاين':'حضوري';
-      var dateTxt = it.deadline ? new Date(it.deadline+'T00:00:00').toLocaleDateString('ar-EG',{day:'numeric',month:'long',year:'numeric'}) : '';
+      var dateTxt = it.deadline ? new Date(it.deadline+'T00:00:00').toLocaleDateString(window.OH_LOCALE||'ar-EG',{day:'numeric',month:'long',year:'numeric'}) : '';
       return '<article class="card book" style="--sp:'+sp[0]+';--sp-d:'+sp[1]+'">'
         + '<div class="spine" aria-hidden="true"><span class="em">'+em+'</span></div>'
         + '<div class="book-body">'
