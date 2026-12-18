@@ -56,7 +56,7 @@
   var SKIP = { SCRIPT: 1, STYLE: 1, NOSCRIPT: 1, TEXTAREA: 1, SVG: 1 };
   var ATTRS = ['placeholder', 'aria-label', 'title', 'alt'];
 
-  function tr(s) { if (!DICT) return null; var v = DICT[s]; return (typeof v === 'string' && v) ? v : null; }
+  function tr(s) { if (!DICT) return null; var k = String(s).replace(/[\u2066-\u2069]/g, ''); var v = DICT[k]; return (typeof v === 'string' && v) ? v : null; }
 
   function nodeOk(node) {
     var p = node.parentNode;
