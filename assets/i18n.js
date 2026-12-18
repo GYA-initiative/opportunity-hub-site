@@ -13,7 +13,7 @@
     { c: 'en', n: 'English', d: 'ltr', r: 1 },
     { c: 'zh', n: '简体中文', d: 'ltr' },
     { c: 'hi', n: 'हिन्दी', d: 'ltr' },
-    { c: 'es', n: 'Español', d: 'ltr' },
+    { c: 'es', n: 'Español', d: 'ltr', r: 1 },
     { c: 'fr', n: 'Français', d: 'ltr' },
     { c: 'bn', n: 'বাংলা', d: 'ltr' },
     { c: 'pt', n: 'Português', d: 'ltr' },
